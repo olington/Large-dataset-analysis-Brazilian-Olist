@@ -1,8 +1,7 @@
 # Olist E-Commerce SQL Portfolio Project
 
 **Dataset:** Brazilian E-Commerce Public Dataset by Olist (Kaggle), about 100k orders from 2016 to 2018
-**Dialect:** PostgreSQL (notes on BigQuery/MySQL differences at the end)
-
+**Dialect:** PostgreSQL 
 ## Tables used
 
 | Table | Key columns |
@@ -293,25 +292,3 @@ GROUP BY o.order_id, c.customer_unique_id, c.customer_state, o.order_status,
          o.order_purchase_timestamp, o.order_delivered_customer_date;
 ```
 
-Connect this view to Tableau, Power BI, or Metabase for a simple dashboard: KPI cards (revenue, orders, AOV), a monthly trend, a state map, and a delivery-vs-review chart.
-
----
-
-## Suggested order of work
-
-1. Load the CSVs into Postgres and draw the schema diagram.
-2. Run the data quality checks (section 9) first, since they shape every later query.
-3. Do sections 1 to 6 for the core skills.
-4. Do cohorts (7) and the investigation (8) as your two "showpiece" write-ups.
-5. Build the views (10) and a dashboard on top of them.
-6. Write the README with one insight per section.
-
-## Dialect notes
-
-- **BigQuery:** use `DATE_TRUNC(date_col, MONTH)`, `DATE_DIFF()`, and drop the `::numeric` casts.
-- **MySQL:** use `DATE_FORMAT()` for month truncation and `DATEDIFF()`; window functions need MySQL 8+.
-- **SQL Server:** use `DATEDIFF`, `EOMONTH`/`DATEFROMPARTS`, and `TOP` instead of `LIMIT`.
-
-## Verify before publishing
-
-Run every query against your own load of the data and sanity-check the results (for example, total revenue should match across sections 2 and 6 for the same filters). Table names may differ depending on how you import the Kaggle files, since they ship as `olist_orders_dataset.csv` and so on.
